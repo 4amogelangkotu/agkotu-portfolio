@@ -1,6 +1,6 @@
 // components/Contacts.tsx
-import cvFile from '/src/assets/agkotu-cv.pdf';
 import TerminalWindowBar from "../TerminalWindowBar";
+import ContactForm from "../ContactForm";
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin, faXTwitter, faGithub } from '@fortawesome/free-brands-svg-icons';
@@ -59,7 +59,7 @@ export default function Contacts() {
     ];
 
     return (
-        <section className="py-12 px-6 ">
+        <section className="w-full py-12 px-6">
             <div className="max-w-4xl mx-auto">
                 <div className="bg-linear-to-b from-[#101419] to-[#0f1712] p-8 rounded-lg border border-gray-700">
                     <TerminalWindowBar />
@@ -90,13 +90,15 @@ export default function Contacts() {
                         </a>
                     </div>
 
+                    <ContactForm fallbackEmail="amogelangkotu@icloud.com" />
+
                     <div className="mb-6">
                         <div className="mb-2">
-                            <span className="text-green-400">$ ag-kotu-cv.pdf</span>
+                            <span className="text-green-400">$ cat ./cv.pdf</span>
                         </div>
                         <a
-                            href={cvFile}
-                            download="agkotu-cv.pdf"
+                            href="/cv.pdf"
+                            download="amogelang-kotu-cv.pdf"
                             className="bg-green-900 text-green-100 px-4 py-2 rounded-md inline-flex items-center transition-all duration-300 ease-in-out hover:border hover:border-green-400 hover:shadow-lg hover:shadow-green-500/25 hover:scale-105 hover:bg-green-800 cursor-pointer"
                         >
                             <FontAwesomeIcon icon={faDownload} className="w-5 h-5 mr-2" />
