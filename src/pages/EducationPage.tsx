@@ -1,53 +1,73 @@
 // src/pages/EducationPage.tsx
 
 import ShinyText from "@/components/ShinyText";
+import TerminalWindowBar from "@/components/TerminalWindowBar";
+import { degree, courses } from "@/data/educationData";
+import { skillIcons, FontAwesomeIcon, faCode } from "@/components/skillIcons";
+import Badge from '@/components/Badge';
 
 export default function EducationPage() {
-    const technologies = ['VB', 'C++', 'Java', 'SQL', 'HTML', 'CSS', 'JavaScript', 'ASP.Net', 'C#', '80x86 Assembly'];
-
-
     return (
-        <>
-            <div className="min-h-screen text-white font-mono w-full p-10 bg-black">
-                <div className="max-w-6xl mx-auto py-10 justify-center items-center flex flex-col gap-4">
+        <div className="min-h-screen text-white font-mono w-full p-6 md:p-10 bg-black">
+            <title>Education | AG Kotu</title>
+
+            <div className="max-w-4xl mx-auto py-10">
+                <div className="text-center mb-10">
                     <ShinyText
                         text="Education"
                         disabled={false}
                         speed={3}
-                        className="text-5xl font-bold"
-                        as="h1" />
+                        className="text-4xl md:text-5xl font-bold"
+                        as="h1"
+                    />
                 </div>
 
+                <div className="bg-[#0d0e0e] p-8 rounded-lg border border-gray-700 mb-8">
+                    <TerminalWindowBar />
+                    <div className="mb-4">
+                        <span className="text-green-400">$ degree --info</span>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <img
+                            src={degree.logo}
+                            alt={`${degree.institution} logo`}
+                            className="w-14 h-14 rounded-full shrink-0 bg-white"
+                        />
+                        <div>
+                            <h2 className="text-2xl font-bold">{degree.institution}</h2>
+                            <p className="text-gray-300">
+                                {degree.qualification}
+                            </p>
+                            <p className="text-gray-400 text-sm">{degree.date}</p>
+                        </div>
+                    </div>
+                </div>
 
-
-                <p>
-                    Courses:
-                </p>
-                <ul>
-                    <li>Introduction to Algorithm Development <span className="text-blue-400">VB, C++</span></li>
-                    <li>Introduction to Data Structures <span className="text-blue-400">VB, C++</span></li>
-                    <li>Object-Oriented Programming <span className="text-blue-400">Java</span></li>
-                    <li>Data Communications <span className="text-blue-400">Java</span></li>
-                    <li>Database Design <span className="text-blue-400">SQL</span></li>
-                    <li>Internet Electronic Commerce <span className="text-blue-400">HTML, CSS, JavaScript, ASP.Net, C#, SQL</span></li>
-                    <li>Advanced Data Structures and Algorithms <span className="text-blue-400">Java</span></li>
-                    <li>Operating System Concepts <span className="text-blue-400">80x86 Assembly</span></li>
-                    <li>Introduction to Software Engineering <span className="text-blue-400">Software Design</span></li>
-                    <li>Advanced Software Engineering <span className="text-blue-400">Development, Testing, Deployment</span></li>
-                </ul>
-
-                <div className="flex flex-wrap gap-2">
-                    {technologies.map((tech) => (
-                        <span
-                            key={tech}
-                            className="bg-[#161921] border border-gray-600 text-blue-100 px-3 py-1 rounded-lg text-sm transition-all duration-300 ease-in-out hover:border-blue-400 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105 hover:bg-[#1a2238] cursor-pointer"
-                        >
-                            {tech}
-                        </span>
-                    ))}
+                <div className="bg-[#0d0e0e] p-8 rounded-lg border border-gray-700">
+                    <TerminalWindowBar />
+                    <div className="mb-6">
+                        <span className="text-green-400">$ ls ./coursework</span>
+                    </div>
+                    <ul className="divide-y divide-gray-800">
+                        {courses.map((course) => (
+                            <li
+                                key={course.name}
+                                className="py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+                            >
+                                <h3 className="text-gray-100 flex items-center gap-3">
+                                    <FontAwesomeIcon icon={course.icon} className="w-4 h-4 text-green-400 shrink-0" />
+                                    {course.name}
+                                </h3>
+                                <div className="flex flex-wrap gap-2 md:justify-end">
+                                    {course.tech.map((tech) => (
+                                        <Badge key={tech} icon={skillIcons[tech] || faCode}>{tech}</Badge>
+                                    ))}
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
-
-        </>
+        </div>
     );
 }
