@@ -3,38 +3,33 @@ import { createBrowserRouter } from "react-router-dom";
 import React from "react";
 import RootLayout from "./components/RootLayout"; // Import the new layout
 
-// Import your page components
+// The homepage and 404 page ship in the main bundle; other pages load on demand
 import App from "./App";
-import ProjectTrafficSign from "./pages/projects/TrafficSignDetector";
-import ProjectBenchmarkTrader from "./pages/projects/BenchmarkTrader";
-import ProjectEThrifting from "./pages/projects/AThrifters";
-import EducationPage from "./pages/EducationPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: React.createElement(RootLayout),
+    // Shown on a first visit straight to a lazy page while its code loads
+    hydrateFallbackElement: React.createElement("div", { className: "min-h-screen bg-black" }),
     children: [
       {
         index: true,
         element: React.createElement(App),
       },
       {
-        path: "project/traffic-sign-detector",
-        element: React.createElement(ProjectTrafficSign),
+        path: "project/:id",
+        lazy: () => import("./pages/ProjectPage").then((m) => ({ Component: m.default })),
       },
       {
-        path: "project/benchmark-trader",
-        element: React.createElement(ProjectBenchmarkTrader),
-      },
-      {
-        path: "project/a-thrifters",
-        element: React.createElement(ProjectEThrifting),
+        // Not linked anywhere; access is enforced by Supabase Auth and RLS
+        path: "/admin",
+        lazy: () => import("./pages/AdminPage").then((m) => ({ Component: m.default })),
       },
       {
         path: "/education",
-        element: React.createElement(EducationPage),
+        lazy: () => import("./pages/EducationPage").then((m) => ({ Component: m.default })),
       },
       {
         path: "*",
