@@ -1,18 +1,39 @@
 // src/data/projectsData.ts
 import React from 'react';
 
-import tsdMain from '../assets/tsd/tsd-main.png';
-import tsdGnn1 from '../assets/tsd/tsd-gnn-1.png';
-import tsdGnn2 from '../assets/tsd/tsd-gnn-2.png';
-import tsdGnn3 from '../assets/tsd/tsd-gnn-3.png';
-import tsdGnn4 from '../assets/tsd/tsd-gnn-4.png';
-import tsdKnn1 from '../assets/tsd/tsd-knn-1.png';
-import tsdKnn2 from '../assets/tsd/tsd-knn-2.png';
-import tsdKnn3 from '../assets/tsd/tsd-knn-3.png';
+import tsdMain from '../assets/tsd/tsd-main.webp';
+import tsdGnn1 from '../assets/tsd/tsd-gnn-1.webp';
+import tsdGnn2 from '../assets/tsd/tsd-gnn-2.webp';
+import tsdGnn3 from '../assets/tsd/tsd-gnn-3.webp';
+import tsdGnn4 from '../assets/tsd/tsd-gnn-4.webp';
+import tsdKnn1 from '../assets/tsd/tsd-knn-1.webp';
+import tsdKnn2 from '../assets/tsd/tsd-knn-2.webp';
+import tsdKnn3 from '../assets/tsd/tsd-knn-3.webp';
+import tsdLogo from '../assets/tsd/tsd-logo.svg';
+import btLogo from '../assets/bt/bt-logo.svg';
+import btDashboard from '../assets/bt/bt-dashboard.webp';
+import btPortfolio from '../assets/bt/bt-portfolio.webp';
+import btRiskAssessment from '../assets/bt/bt-risk-assessment.webp';
+import btPortfolioBuilder from '../assets/bt/bt-portfolio-builder.webp';
+import btAllocation from '../assets/bt/bt-allocation.webp';
+import btBrokerDetails from '../assets/bt/bt-broker-details.webp';
+import btWallet from '../assets/bt/bt-wallet.webp';
+import btOrders from '../assets/bt/bt-orders.webp';
+import btEducation from '../assets/bt/bt-education.webp';
+import atLogo from '../assets/at/at-logo.svg';
+import atProducts from '../assets/at/at-products.webp';
+import atCart from '../assets/at/at-cart.webp';
+import atManager from '../assets/at/at-manager.webp';
+import atProductDetails from '../assets/at/at-product-details.webp';
+import atCheckout from '../assets/at/at-checkout.webp';
+import atInvoice from '../assets/at/at-invoice.webp';
+import atReviews from '../assets/at/at-reviews.webp';
+import atDashboard from '../assets/at/at-dashboard.webp';
+import atOrders from '../assets/at/at-orders.webp';
 
 
 // Define the structure for a section item
-interface ProjectSectionItem {
+export interface ProjectSectionItem {
   title: string;
   items: string[];
 }
@@ -23,9 +44,14 @@ export interface GalleryImage {
 }
 
 // Define the structure for a single project
-interface ProjectData {
+export type ProjectAccent = "green" | "blue" | "red";
+
+export interface ProjectData {
   id: string;
   title: string;
+  logo: string;
+  // Accent colour used for the project page badges, borders and gallery
+  accent: ProjectAccent;
   date: string;
   description: React.ReactNode;
   techStack: string[];
@@ -41,28 +67,29 @@ const trafficSignProjectSections: ProjectSectionItem[] = [
   {
     title: "Situation",
     items: [
-      "Computer vision is often treated as a 'black box' using heavy libraries like TensorFlow. I wanted to build an educational tool for South African road safety that not only detects signs but explains the logic behind the detection. The challenge was to build this intelligent system entirely from scratch in Java, without relying on pre-made AI or vision libraries like OpenCV.",
+      "Our Data Structures & Algorithms module asked us to apply the course's data structures to a real problem. We chose road sign recognition as a road-safety learning tool, and deliberately avoided computer vision and machine learning libraries such as OpenCV and TensorFlow, so that every step of the pipeline would be visible and explainable.",
     ],
   },
   {
     title: "Task",
     items: [
-      "My goal was to develop a real-time application that could accept an image, isolate the traffic sign, and accurately classify it into Regulatory, Warning, or Informational categories. The system needed to be robust enough to handle variations in lighting and size, while providing a 'Visual Search' feature to show users similar signs for learning purposes.",
+      "Build a desktop app that loads a photo, locates the sign, describes its colour and shape, predicts whether it is a Regulatory, Warning or Information sign, and suggests what a driver should do. It also had to show which known signs the input looks most like, and why.",
     ],
   },
   {
     title: "Action",
     items: [
-      "Vision Processing: Instead of standard filters, I wrote raw pixel manipulation algorithms to detect edges and filter specific color channels (Red, Blue, Yellow) to draw bounding boxes around potential signs.",
-      "The 'Brain' (GNN): I implemented a custom Graph Neural Network that builds a dynamic graph connecting input images to known signs, using a weighted voting system to predict the sign type.",
-      "The 'Eyes' (k-NN): I built a K-Nearest Neighbors algorithm for content-based retrieval. It calculates mathematical distance based on feature vectors (Color, Shape, Complexity) to find the top 4 visual matches in the database.",
-      "Visualization: I used JavaFX to render the interactive graph, allowing users to see the 'decision path' the AI took."
+      "Edge and Region Detection: a hand-written 3x3 Sobel operator over grayscale pixels, followed by a breadth-first flood fill that groups connected edge pixels into candidate bounding boxes.",
+      "Colour and Shape Features: pixels are classified by HSB hue and saturation, and each sign is measured for circularity, corner count and a width test for triangles, producing a 7-value feature vector.",
+      "Weighted Nearest-Neighbour Classifier: a priority queue ranks the 65 reference signs by a weighted Euclidean distance that favours colour and shape, the 5 closest vote on the category, and shape rules handle triangles and octagons.",
+      "Visual Similarity Graph: a 4-nearest-neighbour graph over the reference images, comparing 32-bin colour histograms (chi-squared) and a 4x4 brightness grid, with a penalty that stops red signs matching blue ones.",
+      "Interactive JavaFX Views: the neighbour graph is drawn with a force-directed layout, with hover previews of each sign and a score breakdown for every match.",
     ],
   },
   {
     title: "Result",
     items: [
-      "The final application successfully detects and categorizes South African traffic signs in real-time. It proves that complex visual recognition can be achieved with fundamental data structures and optimized math, rather than heavy dependencies. The system is modular, allowing new signs to be added to the database instantly without the need for expensive model retraining.",
+      "The finished app runs the full chain from an imported photo to a predicted category, a driver-action message and the 4 closest reference signs, each with its similarity scores. Adding a reference sign needs no training: drop the image into the folder and regenerate the feature file. We did not formally measure classification accuracy, which would be the next step.",
     ],
   },
 ];
@@ -71,28 +98,38 @@ const benchmarkTraderProjectSections: ProjectSectionItem[] = [
   {
     title: "Situation",
     items: [
-      "Financial markets are intimidating for beginners, and practicing with real money is high-risk. I identified a need for a realistic, risk-free simulation environment that could bridge the gap between novice traders and professional brokers. I wanted to build a comprehensive 'dual-role' ecosystem that simulated real-world market dynamics, including trade proposals, approvals, and portfolio management.",
+      "Financial markets are intimidating for beginners, and practising with real money is high-risk. Our team saw a need for a realistic, risk-free simulation environment that could bridge the gap between novice traders and professional brokers: a 'dual-role' ecosystem that simulates real-world market dynamics, including trade proposals, approvals and portfolio management.",
     ],
   },
   {
     title: "Task",
     items: [
-      "My objective was to build a cross-platform solution consisting of a responsive web dashboard and a companion mobile app. The critical technical challenge was ensuring perfect synchronization between the two platforms, allowing a user to start a trade on the web and manage it on their phone without data loss or latency, while also facilitating real-time communication between Users and Brokers.",
+      "As a four-person final-year team, we set out to build a cross-platform solution: a responsive web platform for clients and brokers, a Node.js API, and a companion Flutter mobile app. The key challenge was keeping balances, trades and messages in sync across web and mobile while supporting real-time communication between clients and brokers.",
+    ],
+  },
+  {
+    title: "My Role",
+    items: [
+      "I owned the client side of the React web app, building the pages a trader uses every day: the dashboard, portfolio, assets and markets, trade proposals, orders, wallet, messages, profile, news, education and reports.",
+      "Built the client onboarding journey from registration through the risk assessment questionnaire to broker selection and confirmation, which feeds the platform's broker matching.",
+      "Implemented authentication with JWT access tokens, protected routes, and separate layouts and navigation for clients and brokers.",
+      "Connected the client pages to the Node.js API with Axios and TanStack Query, with skeleton loading states, and contributed to the API's client broker endpoints.",
+      "Built portfolio visualisations such as the asset allocation chart, plus downloadable client reports generated with html2canvas.",
     ],
   },
   {
     title: "Action",
     items: [
-      "Frontend Ecosystem: I developed the web platform using React and Tailwind CSS for a responsive, professional interface, and built a companion mobile app using Flutter for on-the-go portfolio tracking.",
-      "Algorithmic Logic: I engineered a 'Smart Match' algorithm that analyzes user inputs (risk tolerance, financial goals) to automatically pair them with the most suitable broker.",
-      "Real-Time Architecture: I implemented a unified backend that acts as the 'brain', instantly synchronizing balances, trade history, and 'WhatsApp-style' messaging across both the web and mobile instances simultaneously.",
-      "Automation: I automated the trade lifecycle, writing logic to handle profit calculations and wallet updates instantly upon trade completion, removing manual friction.",
+      "Web Platform: React, TypeScript, Tailwind CSS and shadcn/ui components for a responsive, professional interface with separate client and broker experiences.",
+      "Broker Matching: a 'Smart Match' algorithm analyses each client's risk tolerance and financial goals to pair them with the most suitable broker.",
+      "Real-Time Backend: a Node.js, Express and Prisma API on PostgreSQL, with Supabase powering real-time 'WhatsApp-style' messaging between clients and brokers across web and mobile.",
+      "Automation: the trade lifecycle is automated end to end, with profit calculations and wallet updates applied as soon as a trade completes.",
     ],
   },
   {
     title: "Result",
     items: [
-      "The project was recognized for its technical excellence and stability, ranking #14 out of the Top 20 final-year projects at the University of Johannesburg. It successfully delivers a professional-grade user experience where users can practice trading strategies in a risk-free environment, supported by robust, real-time cross-platform synchronization."
+      "The project ranked #14 out of the Top 20 final-year projects in UJ's Academy of Computer Science and Software Engineering. It delivers a professional-grade experience where users can practise trading strategies risk-free, supported by real-time synchronisation across web and mobile."
     ],
   },
 ];
@@ -101,28 +138,30 @@ const aThriftersProjectSections: ProjectSectionItem[] = [
   {
     title: "Situation",
     items: [
-      "The 'fast fashion' industry creates immense waste, and existing second-hand markets often lack the robust features of modern e-commerce platforms. I saw an opportunity to build a circular economy marketplace that could handle complex transactions while simulating a real-world enterprise environment.",
+      "Fast fashion creates a lot of waste, and thrift stores are a practical alternative, but many second-hand sellers don't have a proper online store. I wanted to build what a small thrift store would need to sell online.",
     ],
   },
   {
     title: "Task",
     items: [
-      "My goal was to architect a scalable, secure e-commerce solution that strictly separated the frontend from the business logic. I needed to move beyond simple CRUD operations to implement complex transactional workflows, including role-based access control (RBAC), inventory management, and secure checkout processes.",
+      "Build a two-tier e-commerce app where the web front end never talks to the database directly, serving two roles (customers and managers) and covering the full purchase flow: catalogue, cart, checkout, invoices and order status.",
     ],
   },
   {
     title: "Action",
     items: [
-      "Architecture: I decoupled the application layers by building a WCF Service layer in C# to handle all data access. This ensures the frontend (ASP.NET) never interacts directly with the database, significantly improving security.",
-      "Data Integrity: I utilized LINQ to SQL for type-safe database interactions and designed a normalized Microsoft SQL Server schema to maintain integrity across users, products, and invoices.",
-      "Business Logic: I implemented a transactional checkout engine that automatically calculates VAT, validates stock levels in real-time, and generates invoices instantly.",
-      "Security: I built a custom Role-Based Authentication system to provide distinct, secure dashboards for 'Customers' (shopping, tracking) versus 'Managers' (inventory, sales reports)."
+      "WCF Service Layer: a 31-operation WCF service contract with data transfer objects, so the ASP.NET Web Forms client does all of its data access through a generated service proxy.",
+      "Relational Data Model: a 7-table SQL Server schema (users, products, cart, wishlist, reviews, invoices and invoice items) mapped with LINQ to SQL, with each invoice line keeping the price paid at the time of purchase.",
+      "Checkout and Invoicing: checkout adds 15% VAT, checks stock, reduces inventory, records every line on an invoice and clears the cart; customers can then view their order history and invoice details.",
+      "Role-Based Access: session-based roles drive separate navigation for guests, customers and managers and protect each page, with passwords stored as hashes.",
+      "Manager Tools: a dashboard with revenue, order, customer and product totals, product create, edit and soft-delete with image upload, and order status updates.",
+      "Verified-Buyer Reviews: customers can rate and review a product only if it appears on one of their past invoices.",
     ],
   },
   {
     title: "Result",
     items: [
-      "The final application is a robust, full-stack e-commerce platform that demonstrates enterprise-level development practices. It successfully handles the entire lifecycle of a purchase—from product discovery to invoicing—within a secure, scalable architecture that mimics professional software environments.",
+      "The app covers the full shopping flow for both customers and managers, from browsing the catalogue to an invoice the customer can view. Building it taught me service-oriented design, relational modelling and state management in Web Forms, and showed me what I would improve next: wrapping checkout in a database transaction and moving to salted password hashing.",
     ],
   },
 ];
@@ -133,91 +172,186 @@ export const allProjects: ProjectData[] = [
   {
     id: "traffic-sign-detector",
     title: "Traffic Sign Detection & Classification System",
+    logo: tsdLogo,
+    accent: "red",
     date: "Mar 2025 - May 2025 | DSA Group Project",
     description: (
       <p>
-        This project focused on the development of an intelligent, graph-based educational tool designed to detect and classify South African traffic signs, aiming to <span className="text-green-400">enhance road safety awareness</span>. The core innovation lies in the design of a custom Graph Neural Network (GNN) and a k-Nearest Neighbors (k-NN) visual search engine, built entirely in pure Java. The system utilizes sophisticated, custom-written image processing algorithms—including Sobel edge detection and color histogram analysis—to achieve robust classification without relying on external machine learning libraries like TensorFlow or OpenCV.
+        A JavaFX desktop app that takes a photo of a South African road sign, finds the sign, and classifies it as <span className="text-green-400">Regulatory, Warning or Information</span>, then shows the most visually similar signs from a 65-image reference set. Every image processing and matching step is written by hand in Java, with <span className="text-green-400">no OpenCV or machine learning libraries</span>: Sobel edge detection, flood-fill region detection, HSB colour analysis, shape metrics and <span className="text-green-400">nearest-neighbour search</span>.
       </p>
     ),
-    techStack: ["Java", "JavaFX", "Computer Vision", "Graph Theory", "Algorithms"],
+    techStack: [
+      "Java",
+      "JavaFX",
+      "Image Processing",
+      "Sobel Edge Detection",
+      "BFS",
+      "Priority Queues",
+      "k-Nearest Neighbours",
+      "Graph Algorithms",
+    ],
     sections: trafficSignProjectSections,
     githubLink: "https://github.com/4amogelangkotu/traffic-sign-detector",
     galleryImages: [
       {
         src: tsdMain,
-        caption: "Main Dashboard: The central hub displaying the imported traffic scene alongside the processed version, featuring edge detection and bounding box analysis to verify sign presence."
+        caption: "Main Dashboard: The imported photo beside the processed version, with Sobel edges and a bounding box around each connected edge region."
       },
       {
         src: tsdGnn1,
-        caption: "GNN Dashboard: A comprehensive view of the Graph Neural Network interface, displaying the input image, the generated graph structure, and real-time classification metrics."
+        caption: "Classifier Tab: The input sign, its extracted features, and a graph linking it to the 5 nearest reference signs that vote on its category."
       },
       {
         src: tsdGnn2,
-        caption: "Graph Visualization: A detailed close-up of the dynamic graph structure where the input node connects to known sign classes, illustrating the neural network's decision path."
+        caption: "Neighbour Graph: A close-up of the input sign connected to its 5 nearest reference signs."
       },
       {
         src: tsdGnn3,
-        caption: "Detection Results: The analytical output panel showing extracted feature metrics—such as color, shape, and corner count—along with the final class prediction."
+        caption: "Extracted Features: The colour, shape, corner count and other feature values computed for the input sign, with the predicted category."
       },
       {
         src: tsdGnn4,
-        caption: "Prediction & Action: The system's final output, translating the classification (e.g., 'Warning') into specific, actionable instructions for the driver."
+        caption: "Prediction & Action: The predicted category (e.g. 'Warning') translated into an instruction for the driver."
       },
       {
         src: tsdKnn1,
-        caption: "k-NN Dashboard: The complete k-Nearest Neighbors interface, facilitating visual search by comparing the input sign against the known database."
+        caption: "Visual Search Tab: The uploaded sign is cropped by colour and compared against all 65 reference signs."
       },
       {
         src: tsdKnn2,
-        caption: "k-NN Graph: A visual representation of the feature space, plotting the input sign relative to database entries to demonstrate algorithmic distance and similarity."
+        caption: "Similarity Graph: The 4-nearest-neighbour graph of the reference signs, laid out with a force-directed algorithm."
       },
       {
         src: tsdKnn3,
-        caption: "Similar Sign Results: The visual search results displaying the top matches found in the database, with a detailed breakdown of shape and color similarity scores."
+        caption: "Closest Matches: The 4 most similar reference signs, each with its colour and structure similarity scores."
       },
     ]
   },
   {
     id: "benchmark-trader",
     title: "Benchmark Trader",
+    logo: btLogo,
+    accent: "blue",
     date: "Feb 2025 - Oct 2025 | Ranked #14 in UJ ACSSE Top 20 Projects",
     description: (
       <p>
-        Benchmark Trader is a comprehensive full-stack demo trading platform, designed and developed from concept to deployment. The platform utilizes a robust system architecture, including a backend built with Node.js and Prisma and a responsive frontend using React, TypeScript, and Tailwind CSS. A key feature is the smart matching algorithm that pairs users with brokers based on a dynamic <span className="text-green-400">risk-assessment questionnaire</span>. The system handles the complete trade lifecycle and features <span className="text-green-400">real-time financial analytics, secure direct messaging, and cross-platform accessibility</span> via a companion Flutter mobile application.
+        Benchmark Trader is a full-stack demo trading platform built by a four-person team, from concept to deployment. It pairs novice traders with brokers through a smart matching algorithm driven by a <span className="text-green-400">risk-assessment questionnaire</span>, and handles the complete trade lifecycle with <span className="text-green-400">real-time analytics, direct messaging and a companion Flutter mobile app</span>. I owned the <span className="text-green-400">client side of the React web app</span>: onboarding, authentication, the trader dashboard, portfolio, markets, orders and reports, all connected to the team's Node.js API.
       </p>
     ),
     techStack: [
       "React",
       "TypeScript",
       "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Query",
       "Node.js",
+      "Express",
       "Prisma",
+      "PostgreSQL",
       "Supabase",
       "Flutter",
       "Git",
-      "UML",
     ],
     sections: benchmarkTraderProjectSections,
     externalLink: "https://adam.uj.ac.za/projectsday/teamweb/Team32/index.html",
+    galleryImages: [
+      {
+        src: btDashboard,
+        caption: "Client Dashboard: Portfolio summary, the client's assigned broker, pending trade proposals to accept or reject, and active positions.",
+      },
+      {
+        src: btPortfolio,
+        caption: "Portfolio: Portfolio value, holdings and risk level, with asset class and holding allocation charts that switch between pie, bar and doughnut views.",
+      },
+      {
+        src: btRiskAssessment,
+        caption: "Risk Assessment: The 9-question onboarding questionnaire that scores a client's risk tolerance.",
+      },
+      {
+        src: btPortfolioBuilder,
+        caption: "Portfolio Builder: Clients choose a conservative, balanced or aggressive model, or create a custom one.",
+      },
+      {
+        src: btAllocation,
+        caption: "Portfolio Allocation: The chosen model's allocation chart and the client's risk profile, saved with their answers for the broker to review.",
+      },
+      {
+        src: btBrokerDetails,
+        caption: "Broker Details: Fees, services and supported order types for a broker, with a one-click request to connect.",
+      },
+      {
+        src: btWallet,
+        caption: "Wallet: Balance, account summary and transaction history, with deposits and withdrawals.",
+      },
+      {
+        src: btOrders,
+        caption: "Order History: Executed orders with search, type, status and date filters, plus CSV export.",
+      },
+      {
+        src: btEducation,
+        caption: "Education Center: A searchable investment glossary, video library, beginner articles and knowledge checks.",
+      },
+    ],
   },
   {
     id: "a-thrifters",
     title: "A-Thrifters",
+    logo: atLogo,
+    accent: "blue",
     date: "Dec 2025 - Jan 2026",
     description: (
       <p>
-        A-Thrifters is a robust, full-stack e-commerce platform built to simulate a high-traffic retail environment. The application supports two distinct user ecosystems: a Customer portal featuring a <span className="text-green-400">dynamic product catalog</span> with advanced filtering and persistent shopping carts using Session State, and a secure Manager Dashboard for real-time <span className="text-green-400">inventory control</span> and order management. Architected using a <span className="text-green-400">Service-Oriented Architecture (SOA)</span>, the system strictly separates the ASP.NET frontend from business logic using WCF Services. The backend powers a complex <span className="text-green-400">transactional checkout engine</span> that handles VAT calculations, invoice generation, and atomic stock updates via <span className="text-green-400">LINQ to SQL</span>.
+        A second-hand clothing store built in C#, with an <span className="text-green-400">ASP.NET Web Forms</span> front end and a separate <span className="text-green-400">WCF service</span> handling all business logic and data access. Customers can browse and search the catalogue, keep a cart and wishlist, check out with 15% VAT, view their order history and review items they have bought. Managers get a <span className="text-green-400">dashboard of store totals</span>, product management with image upload, order status updates and the ability to add other managers.
       </p>
     ),
     techStack: [
       "C#",
       "ASP.NET Web Forms",
       "WCF Services",
+      "LINQ to SQL",
       "SQL Server",
-      "LINQ",
       "Bootstrap",
+      "jQuery",
     ],
     sections: aThriftersProjectSections,
     githubLink: "https://github.com/4amogelangkotu/A-Thrifters",
+    galleryImages: [
+      {
+        src: atProducts,
+        caption: "Product Catalogue: Keyword search plus category tabs (Tops, Bottoms, Footwear, Accessories) that filter the product grid in the browser.",
+      },
+      {
+        src: atProductDetails,
+        caption: "Product Details: Live stock availability, star rating, add to cart with a quantity, and a wishlist button.",
+      },
+      {
+        src: atCart,
+        caption: "Shopping Cart: Cart items are stored in the database per customer, with an order summary before checkout.",
+      },
+      {
+        src: atCheckout,
+        caption: "Checkout: Shipping details with a South African province list, 15% VAT in the order summary, and a clearly marked demo payment form.",
+      },
+      {
+        src: atInvoice,
+        caption: "Invoice: Each line keeps the price it was sold at, with a 'Review Item' shortcut for products the customer bought.",
+      },
+      {
+        src: atReviews,
+        caption: "Verified-Buyer Reviews: Customers can only rate and review products that appear on one of their invoices.",
+      },
+      {
+        src: atDashboard,
+        caption: "Manager Dashboard: Store totals for revenue, orders, customers and active products, plus links to the management tools.",
+      },
+      {
+        src: atOrders,
+        caption: "All Customer Orders: Managers see every order and update its status to Paid, Shipped, Delivered or Cancelled.",
+      },
+      {
+        src: atManager,
+        caption: "Product Manager: Managers create, edit and soft-delete products, including stock levels and image uploads.",
+      },
+    ],
   },
 ];

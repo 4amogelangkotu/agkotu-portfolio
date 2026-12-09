@@ -11,6 +11,9 @@ import {
   faJava,
   faMicrosoft,
   faBootstrap,
+  faAngular,
+  faDocker,
+  faAws,
   type IconDefinition,
 } from "@fortawesome/free-brands-svg-icons";
 import {
@@ -18,6 +21,9 @@ import {
   faCode,
   faServer,
   faMicrochip,
+  faPenRuler,
+  faVial,
+  faRocket,
 } from "@fortawesome/free-solid-svg-icons";
 
 // Map skills to FontAwesome icons
@@ -53,6 +59,22 @@ export const skillIcons: { [key: string]: IconDefinition } = {
   Bootstrap: faBootstrap,
   "Tailwind CSS": faCss3Alt,
   JavaFX: faJava,
+  Angular: faAngular,
+  Docker: faDocker,
+  "AWS S3": faAws,
+  ".NET": faMicrosoft,
+  "ASP.NET Core": faMicrosoft,
+  "Entity Framework Core": faDatabase,
+  PostgreSQL: faDatabase,
+  OpenSearch: faDatabase,
+  "LINQ to SQL": faDatabase,
+  jQuery: faJs,
+  "Sobel Edge Detection": faMicrochip,
+  VB: faMicrosoft,
+  "Software Design": faPenRuler,
+  Development: faCode,
+  Testing: faVial,
+  Deployment: faRocket,
 };
 
 // Export the necessary types/components for use
