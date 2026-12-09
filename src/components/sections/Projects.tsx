@@ -6,10 +6,11 @@ import { faArrowRight, faExternalLinkAlt } from "@fortawesome/free-solid-svg-ico
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { skillIcons, faCode } from "../skillIcons";
+import Badge from '../Badge';
 
 export default function Projects() {
     return (
-        <section className="py-12 px-6 bg-linear-to-b 
+        <section id="projects" className="py-12 px-6 bg-linear-to-b 
         from-[#161921] to-black">
             <div className="max-w-6xl mx-auto">
                 <div className="text-center mb-8">
@@ -55,21 +56,7 @@ export default function Projects() {
                         {/* Tech Stack Display with Icons */}
                         <div className="flex flex-wrap gap-2 mb-6">
                             {project.techStack.map((tech) => (
-                                <span
-                                    key={tech}
-                                    className="bg-[#0e2016] border border-green-800 
-                                    text-green-100 px-3 py-1 rounded-md text-sm flex 
-                                    items-center gap-2 transition-all duration-300 
-                                    ease-in-out hover:border-green-400 hover:shadow-lg 
-                                    hover:shadow-green-500/25 hover:scale-105 
-                                    hover:bg-[#0f2a1d] cursor-pointer"
-                                >
-                                    <FontAwesomeIcon
-                                        icon={skillIcons[tech] || faCode}
-                                        className="w-4 h-4"
-                                    />
-                                    {tech}
-                                </span>
+                                <Badge key={tech} icon={skillIcons[tech] || faCode}>{tech}</Badge>
                             ))}
                         </div>
 
