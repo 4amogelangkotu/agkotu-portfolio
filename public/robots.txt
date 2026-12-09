@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agkotu-portfolio-2w4s.vercel.app/sitemap.xml
