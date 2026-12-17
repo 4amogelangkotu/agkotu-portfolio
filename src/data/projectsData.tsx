@@ -30,6 +30,16 @@ import atInvoice from '../assets/at/at-invoice.webp';
 import atReviews from '../assets/at/at-reviews.webp';
 import atDashboard from '../assets/at/at-dashboard.webp';
 import atOrders from '../assets/at/at-orders.webp';
+import csLogo from '../assets/cs/cs-logo.svg';
+import csDashboard from '../assets/cs/cs-dashboard.webp';
+import csTransactions from '../assets/cs/cs-transactions.webp';
+import csImport from '../assets/cs/cs-import.webp';
+import csRules from '../assets/cs/cs-rules.webp';
+import csBudgets from '../assets/cs/cs-budgets.webp';
+import csSavings from '../assets/cs/cs-savings.webp';
+import csRecurring from '../assets/cs/cs-recurring.webp';
+import csReports from '../assets/cs/cs-reports.webp';
+import csMobile from '../assets/cs/cs-mobile.webp';
 
 
 // Define the structure for a section item
@@ -57,8 +67,16 @@ export interface ProjectData {
   techStack: string[];
   sections: ProjectSectionItem[];
   galleryImages?: GalleryImage[];
-  externalLink?: string;
-  githubLink?: string;
+  // Buttons under the overview, in the order given
+  links?: ProjectLink[];
+}
+
+export type ProjectLinkKind = "github" | "website" | "docs";
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  kind: ProjectLinkKind;
 }
 
 // --- Individual Project Data Definitions ---
@@ -166,9 +184,118 @@ const aThriftersProjectSections: ProjectSectionItem[] = [
   },
 ];
 
+const coinsteadProjectSections: ProjectSectionItem[] = [
+  {
+    title: "Situation",
+    items: [
+      "Budgeting apps tend to fail at the boring part: getting transactions in. Typing every purchase by hand is what makes people give up, and a household's money is spread over cheque, savings and credit accounts, with bills that repeat every month. I wanted one app that could take a bank statement as it comes from the bank and turn it into a budget, a savings plan and a net worth figure.",
+    ],
+  },
+  {
+    title: "Task",
+    items: [
+      "Build and run a multi-user product on my own, end to end: a Next.js web app and a separate Express REST API, deployed and dependable enough for daily use. That meant a statement import that is safe to review before anything is saved, recurring bills that post themselves, sessions that can be revoked, and a layout that works on a phone in a shop queue.",
+    ],
+  },
+  {
+    title: "Action",
+    items: [
+      "Statement Import: CSV and PDF uploads become a preview table that saves nothing until the user confirms. CSV headers are matched against common bank column names and ambiguous dates are settled across the whole file; PDFs are read by a local parser, so no statement leaves the server, with Claude as an optional AI path.",
+      "Category Rules: user keyword rules beat every other category suggestion, and can be generated from history by finding words that appear at least twice and always in the same category.",
+      "Duplicate Detection: imported rows are matched against existing transactions by calendar day in the user's own time zone, amount to the cent and type, and each existing transaction can flag only one row.",
+      "Scheduled Recurring Transactions: an hourly Vercel schedule runs every user's due rules and backfills missed occurrences on their own dates, and overlapping runs never write an occurrence twice. A daily keep-alive stops the free Supabase database from pausing.",
+      "Budgets, Savings and Net Worth: budgets can span several categories with monthly, daily or custom periods and a configurable financial-month start day; savings goals split one account's balance by allocation; credit accounts count as liabilities in net worth.",
+      "Sessions and Security: bcrypt passwords, JWTs that carry a per-user token version so a password change or 'log out everywhere' ends every session, rate limits on login and sign-up counted in Postgres so every serverless instance shares them, Zod request validation, Helmet headers and CORS limited to the web app's origins.",
+      "Mobile-First Interface: Next.js App Router with Tailwind and shadcn/ui, with a bottom tab bar on phones, lists instead of wide tables, dialogs that open as bottom sheets, 40-44px tap targets, undo on deletes and light-theme colours that meet contrast minimums.",
+      "Testing: 208 Vitest tests: 97 unit tests on the parsers, date, recurrence and rate-limit rules, and 111 integration tests that run the real Express app against a throwaway Postgres container in Docker. Known bugs are pinned as expected failures until they are fixed.",
+    ],
+  },
+  {
+    title: "Result",
+    items: [
+      "Both apps are live on Vercel and deploy from main on every push, with the API documented in OpenAPI at /docs. Running it in production taught me as much as building it: an api/ folder once hid the Express routes and took the API down, which I traced, fixed and documented. Next on the roadmap are shared household budgets, accounts in different currencies, and matching both sides of a transfer on imported statements.",
+    ],
+  },
+];
+
 // --- Main Export Array ---
 
 export const allProjects: ProjectData[] = [
+  {
+    id: "coinstead",
+    title: "Coinstead",
+    logo: csLogo,
+    accent: "green",
+    date: "Aug 2026 - Present | Solo Project",
+    description: (
+      <p>
+        Coinstead is a household money app I designed, built and deployed on my own: a <span className="text-green-400">Next.js web app</span> on top of a separate <span className="text-green-400">Express and Prisma REST API</span> on Postgres. It tracks accounts, transfers, budgets, savings goals, shopping lists and net worth, and gets transactions in by <span className="text-green-400">importing CSV or PDF bank statements</span>, with category rules, duplicate detection and a review step before anything is saved. Recurring bills post themselves on an <span className="text-green-400">hourly schedule</span>, and the API is covered by unit and integration tests.
+      </p>
+    ),
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Supabase",
+      "Zod",
+      "JWT",
+      "Vitest",
+      "Docker",
+      "Vercel",
+      "Claude API",
+    ],
+    sections: coinsteadProjectSections,
+    links: [
+      { label: "Open Live App", href: "https://coinstead-web.vercel.app", kind: "website" },
+      { label: "Web Repository", href: "https://github.com/4amogelangkotu/coinstead-web", kind: "github" },
+      { label: "API Repository", href: "https://github.com/4amogelangkotu/coinstead-api", kind: "github" },
+      { label: "API Docs", href: "https://coinstead-api.vercel.app/docs", kind: "docs" },
+    ],
+    galleryImages: [
+      {
+        src: csDashboard,
+        caption: "Dashboard: Net worth with debts subtracted, income and spending for the financial month (here starting on payday, the 25th), budget progress and recent transactions.",
+      },
+      {
+        src: csImport,
+        caption: "Statement Import: A bank CSV parsed into a review table. Category rules fill in the categories, a row already on the account is flagged as a possible duplicate and left unticked, and nothing is saved until the import is confirmed.",
+      },
+      {
+        src: csRules,
+        caption: "Category Rules: Keyword rules that categorise imported rows ahead of the built-in guesses, with 'Generate from history' to propose rules from past transactions.",
+      },
+      {
+        src: csTransactions,
+        caption: "Transactions: Search, account, category, type and date filters, sortable columns, and categories that can be changed straight from the list.",
+      },
+      {
+        src: csBudgets,
+        caption: "Budgets: Totals across every budget, budgets that cover several categories, and a custom-period event budget for the December holidays.",
+      },
+      {
+        src: csRecurring,
+        caption: "Recurring Transactions: Salary, bills and a monthly savings transfer, run automatically every hour by a Vercel schedule that catches up anything missed.",
+      },
+      {
+        src: csSavings,
+        caption: "Savings Goals: Three goals sharing one savings account by allocation, each with the monthly amount needed to reach its target date.",
+      },
+      {
+        src: csReports,
+        caption: "Reports: Spending by category, income against expenses per financial month, and each budget's spend against its limit.",
+      },
+      {
+        src: csMobile,
+        caption: "On a Phone: A bottom tab bar with a quick-add button, transaction lists in place of wide tables, and a shopping list made for one-handed use in the shop.",
+      },
+    ],
+  },
   {
     id: "traffic-sign-detector",
     title: "Traffic Sign Detection & Classification System",
@@ -191,7 +318,9 @@ export const allProjects: ProjectData[] = [
       "Graph Algorithms",
     ],
     sections: trafficSignProjectSections,
-    githubLink: "https://github.com/4amogelangkotu/traffic-sign-detector",
+    links: [
+      { label: "View GitHub Repository", href: "https://github.com/4amogelangkotu/traffic-sign-detector", kind: "github" },
+    ],
     galleryImages: [
       {
         src: tsdMain,
@@ -253,7 +382,9 @@ export const allProjects: ProjectData[] = [
       "Git",
     ],
     sections: benchmarkTraderProjectSections,
-    externalLink: "https://adam.uj.ac.za/projectsday/teamweb/Team32/index.html",
+    links: [
+      { label: "View Project Website", href: "https://adam.uj.ac.za/projectsday/teamweb/Team32/index.html", kind: "website" },
+    ],
     galleryImages: [
       {
         src: btDashboard,
@@ -314,7 +445,9 @@ export const allProjects: ProjectData[] = [
       "jQuery",
     ],
     sections: aThriftersProjectSections,
-    githubLink: "https://github.com/4amogelangkotu/A-Thrifters",
+    links: [
+      { label: "View GitHub Repository", href: "https://github.com/4amogelangkotu/A-Thrifters", kind: "github" },
+    ],
     galleryImages: [
       {
         src: atProducts,
