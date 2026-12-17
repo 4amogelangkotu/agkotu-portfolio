@@ -9,7 +9,7 @@ export default function App() {
   const headerData = {
     name: "Amogelang Gift Kotu",
     title: "Full-Stack Developer",
-    about: "I'm a full-stack developer based in Pretoria with a BSc in Information Technology from the University of Johannesburg. At Adapt IT, I build an Electronic Document and Records Management System with .NET and Angular, and demo it to institutions across Africa. Before that, I built a computer vision system in pure Java without any ML libraries, and a cross-platform trading platform in React, Node.js and Flutter that ranked in UJ's top 20 final-year projects.",
+    about: "I'm a full-stack developer based in Pretoria with a BSc in Information Technology from the University of Johannesburg. At Adapt IT, I build an Electronic Document and Records Management System with .NET and Angular, and demo it to institutions across Africa. In my own time I built Coinstead, a household money app with a Next.js front end and a tested Express and Postgres API, live on Vercel. At university, I built a computer vision system in pure Java without any ML libraries, and a cross-platform trading platform in React, Node.js and Flutter that ranked in UJ's top 20 final-year projects.",
     skillGroups: [
       { category: 'Frontend', skills: ['Angular', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML', 'CSS', 'Bootstrap'] },
       { category: 'Backend', skills: ['C#', 'ASP.NET Core', 'Entity Framework Core', 'Node.js', 'Express', 'ASP.NET', 'WCF', 'Java', 'C++'] },
