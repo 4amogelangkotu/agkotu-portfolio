@@ -1,13 +1,13 @@
 // src/pages/ProjectPage.tsx
 import { Link, useParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithub } from '@fortawesome/free-brands-svg-icons';
-import { faArrowRight, faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { allProjects, type ProjectAccent, type ProjectSectionItem } from '../data/projectsData';
 import { skillIcons, faCode } from '../components/skillIcons';
 import TerminalCard from '../components/TerminalCard';
 import ProjectGallery from '../components/ProjectGallery';
 import Badge from '../components/Badge';
+import ProjectLinks from '../components/ProjectLinks';
 import NotFoundPage from './NotFoundPage';
 
 const accentStyles: Record<ProjectAccent, { text: string; highlight: string; button: string }> = {
@@ -111,20 +111,9 @@ export default function ProjectPage() {
 
                     <div className="text-gray-300 leading-relaxed mb-6">{project.description}</div>
 
-                    {(project.githubLink || project.externalLink) && (
+                    {project.links && project.links.length > 0 && (
                         <div className="flex flex-wrap gap-4">
-                            {project.githubLink && (
-                                <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className={linkButtonClass}>
-                                    View GitHub Repository
-                                    <FontAwesomeIcon icon={faGithub} className="w-4 h-4 ml-2" />
-                                </a>
-                            )}
-                            {project.externalLink && (
-                                <a href={project.externalLink} target="_blank" rel="noopener noreferrer" className={linkButtonClass}>
-                                    View Project Website
-                                    <FontAwesomeIcon icon={faExternalLinkAlt} className="w-4 h-4 ml-2" />
-                                </a>
-                            )}
+                            <ProjectLinks links={project.links} className={linkButtonClass} />
                         </div>
                     )}
                 </TerminalCard>
