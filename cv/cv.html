@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amogelang Gift Kotu | CV</title>
+<!--
+  Source for public/cv.pdf. Edit this file, then run `npm run cv` to rebuild the PDF.
+  Keep the facts in step with the portfolio's data files (src/data/*) and src/App.tsx.
+-->
+<style>
+  @page { size: A4; margin: 15mm 17mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: #2b2b2b;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.42;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; }
+  h1 {
+    margin: 0;
+    font-size: 25pt;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: #1f1f1f;
+  }
+  .role { margin: 3pt 0 8pt; font-size: 13pt; font-weight: 400; }
+  .contacts {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 3pt 14pt;
+    font-size: 8.8pt; color: #444;
+  }
+  .contacts span { display: inline-flex; align-items: center; gap: 4pt; white-space: nowrap; }
+  .contacts svg { width: 9pt; height: 9pt; fill: #2b2b2b; flex: none; }
+
+  section { border-top: 0.9pt solid #2b2b2b; margin-top: 9pt; padding-top: 7pt; }
+  h2 {
+    margin: 0 0 5pt;
+    font-size: 12pt;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1f1f1f;
+  }
+  p { margin: 0; }
+
+  .entry { margin-bottom: 8pt; break-inside: avoid; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  h3 { margin: 0; font-size: 10.2pt; font-weight: 700; color: #1f1f1f; }
+  .date { font-style: italic; color: #6b6b6b; white-space: nowrap; font-size: 9pt; }
+  .meta { font-style: italic; color: #555; font-size: 9pt; margin: 0.5pt 0 2pt; }
+  .tech { font-size: 8.8pt; color: #555; margin-top: 2pt; }
+  .tech b { color: #2b2b2b; }
+
+  ul { margin: 2pt 0 0; padding-left: 12pt; }
+  li { margin: 0 0 1.6pt; }
+  li::marker { font-size: 8pt; }
+  .skills li { margin-bottom: 1.2pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AMOGELANG GIFT KOTU</h1>
+  <p class="role">Full-Stack Developer</p>
+  <div class="contacts">
+    <span><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Pretoria, South Africa</span>
+    <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>068 301 2824</span>
+    <span><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:amogelangkotu@icloud.com">amogelangkotu@icloud.com</a></span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6a15.7 15.7 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><a href="https://agkotu.vercel.app">agkotu.vercel.app</a></span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><a href="https://github.com/4amogelangkotu">github.com/4amogelangkotu</a></span>
+    <span><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.8v1.3a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6z"/></svg><a href="https://www.linkedin.com/in/amogelangkotu">linkedin.com/in/amogelangkotu</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <p>
+    Full-stack developer with a BSc in Information Technology (Computer Science &amp; Informatics) from the
+    University of Johannesburg. At Adapt IT I am one of the two core developers on a new Electronic Document and
+    Records Management System built with .NET and Angular, from requirements through to the live demos I give to
+    client institutions across Africa. In my own time I built and run Coinstead, a household money app with a
+    Next.js front end and a tested Express and PostgreSQL API, live on Vercel.
+  </p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Graduate Software Development Engineer, Adapt IT</h3>
+      <span class="date">Mar 2026 - Present</span>
+    </div>
+    <p class="meta">Johannesburg, South Africa | Electronic Document and Records Management System (EDRMS)</p>
+    <ul>
+      <li>Joined as one of the first developers on a new EDRMS product for universities and public institutions and became one of its two core developers, taking it from its first commit to a working system that is now demonstrated to clients.</li>
+      <li>Gathered and shaped requirements from stakeholder input and records management standards without a dedicated business analyst, then designed, built and tested features across the back-end API and the web front end, including automated tests for both.</li>
+      <li>Ran the project on GitHub for source control for the first four months, while the company's development infrastructure was still being set up, and kept delivery moving until the team moved onto the company platform.</li>
+      <li>Wrote the technical documentation and client demo walkthroughs, and present live demos to prospective client institutions across Africa, bringing their feedback back into the requirements.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> C#, .NET, ASP.NET Core, Angular, TypeScript, SQL, REST APIs, Git, Docker</p>
+  </div>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <ul class="skills">
+    <li><b>Languages:</b> C#, TypeScript, JavaScript, Java, SQL, C++, Visual Basic.</li>
+    <li><b>Frontend:</b> Angular, React, Next.js, Tailwind CSS, shadcn/ui, Bootstrap, HTML, CSS.</li>
+    <li><b>Backend:</b> .NET, ASP.NET Core, Entity Framework Core, Node.js, Express, REST APIs, ASP.NET Web Forms, WCF, LINQ.</li>
+    <li><b>Databases:</b> PostgreSQL, Microsoft SQL Server, MySQL, Prisma, Supabase, OpenSearch.</li>
+    <li><b>Testing, Tools &amp; Mobile:</b> Vitest, Git, GitHub, Docker, Vercel, AWS S3, Figma, Visual Studio, Flutter.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Projects</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Coinstead - Household Money App</h3>
+      <span class="date">Aug 2026 - Present</span>
+    </div>
+    <p class="meta">Solo project | <a href="https://coinstead-web.vercel.app">coinstead-web.vercel.app</a> | <a href="https://github.com/4amogelangkotu/coinstead-web">github.com/4amogelangkotu/coinstead-web</a></p>
+    <ul>
+      <li>Designed, built and deployed a multi-user app on my own: a Next.js web app on top of a separate Express and Prisma REST API on PostgreSQL (Supabase), both hosted on Vercel.</li>
+      <li>Built a bank statement import that turns CSV and PDF statements into a preview that saves nothing until the user confirms, with keyword category rules and duplicate detection. PDFs are read by a local parser, with Claude as an optional AI path.</li>
+      <li>Recurring bills post themselves on an hourly schedule that backfills missed dates without ever writing an occurrence twice.</li>
+      <li>Secured it with bcrypt passwords, JWT sessions that can be revoked everywhere, rate limits on login and sign-up stored in PostgreSQL, and Zod request validation, covered by 208 Vitest unit and integration tests.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Node.js, Express, Prisma, PostgreSQL, Zod, JWT, Vitest, Docker, Vercel</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>A-Thrifters - E-Commerce Platform</h3>
+      <span class="date">Dec 2025 - Jan 2026</span>
+    </div>
+    <ul>
+      <li>Built a second-hand clothing store in C# with an ASP.NET Web Forms front end that never touches the database directly: all business logic and data access go through a 31-operation WCF service.</li>
+      <li>Designed a 7-table SQL Server schema mapped with LINQ to SQL, with checkout that adds 15% VAT, checks and reduces stock, and records every line on an invoice.</li>
+      <li>Added role-based access for guests, customers and managers, a manager dashboard with product management and image upload, and reviews limited to verified buyers.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> C#, ASP.NET Web Forms, WCF, LINQ to SQL, SQL Server, Bootstrap, jQuery</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Benchmark Trader - Guided Demo Trading Platform</h3>
+      <span class="date">Feb 2025 - Oct 2025</span>
+    </div>
+    <p class="meta">Team Leader, four-person final-year team | Ranked #14 in the UJ ACSSE Top 20 Projects of 2025</p>
+    <ul>
+      <li>Led the team building a demo trading platform that pairs novice traders with brokers: a React web app, a Node.js API and a companion Flutter app, managing the team's workflow and milestones.</li>
+      <li>Owned the client side of the React web app: the dashboard, portfolio, markets, trade proposals, orders, wallet, messages and reports, connected to the API with Axios and TanStack Query.</li>
+      <li>Built the onboarding journey from registration through the risk assessment questionnaire to broker selection, which feeds the platform's broker matching, plus JWT authentication with separate client and broker layouts.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> React, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, Node.js, Express, Prisma, PostgreSQL, Supabase, Flutter</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Traffic Sign Detection &amp; Classification System</h3>
+      <span class="date">Mar 2025 - May 2025</span>
+    </div>
+    <p class="meta">Data Structures &amp; Algorithms group project</p>
+    <ul>
+      <li>Built a JavaFX desktop app that finds a South African road sign in a photo and classifies it as Regulatory, Warning or Information, with every step hand-written in Java and no OpenCV or machine learning libraries.</li>
+      <li>Implemented Sobel edge detection, breadth-first flood fill to find sign regions, and colour and shape features, then a weighted k-nearest-neighbour classifier that ranks 65 reference signs with a priority queue.</li>
+      <li>Built a visual similarity graph linking each sign to its four closest matches, drawn with a force-directed layout and a score breakdown for every match.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>BSc in Information Technology in Computer Sciences &amp; Informatics</h3>
+      <span class="date">2022 - 2025</span>
+    </div>
+    <p class="meta">University of Johannesburg</p>
+    <ul>
+      <li><b>Core coursework:</b> Object-Oriented Programming (Java), Advanced Data Structures &amp; Algorithms (Java), Database Design (SQL), Internet Electronic Commerce (ASP.NET, C#), Advanced Software Engineering, Data Communications, Operating System Concepts (80x86 Assembly).</li>
+      <li><b>Final-year project:</b> Benchmark Trader, ranked #14 in the UJ ACSSE Top 20 Projects.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>National Senior Certificate with Bachelor's admission</h3>
+      <span class="date">2016 - 2020</span>
+    </div>
+    <p class="meta">Tsogo Secondary School</p>
+    <ul>
+      <li><b>Core subjects:</b> Mathematics, Physical Sciences, Life Sciences, Accounting.</li>
+      <li><b>Achievements:</b> Top 10 Academic Achievement Award (Class of 2020).</li>
+      <li><b>Leadership:</b> Vice Secretary of the Representative Council of Learners (RCL), 2020.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Research &amp; Interests</h2>
+  <ul>
+    <li><b>Research:</b> Authored "Binary Translation in Modern Operating System: A Study of Performance, Compatibility, and Security" as part of my degree.</li>
+    <li><b>Community:</b> 50 hours of volunteer service at Noma Old Age Home.</li>
+    <li><b>Creative &amp; Athletic:</b> Played basketball for UJ and Tsogo Secondary; pianist and graphic designer.</li>
+  </ul>
+</section>
+
+</body>
+</html>
