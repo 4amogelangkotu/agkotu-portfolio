@@ -24,6 +24,10 @@ import {
   faPenRuler,
   faVial,
   faRocket,
+  faShieldHalved,
+  faCloud,
+  faRobot,
+  faLayerGroup,
 } from "@fortawesome/free-solid-svg-icons";
 
 // Map skills to FontAwesome icons
@@ -75,6 +79,13 @@ export const skillIcons: { [key: string]: IconDefinition } = {
   Development: faCode,
   Testing: faVial,
   Deployment: faRocket,
+  "Next.js": faReact,
+  "shadcn/ui": faLayerGroup,
+  Zod: faShieldHalved,
+  JWT: faShieldHalved,
+  Vitest: faVial,
+  Vercel: faCloud,
+  "Claude API": faRobot,
 };
 
 // Export the necessary types/components for use

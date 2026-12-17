@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom';
 import ShinyText from "../ShinyText";
 import TerminalWindowBar from "../TerminalWindowBar";
 import { allProjects } from '../../data/projectsData';
-import { faArrowRight, faExternalLinkAlt } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { skillIcons, faCode } from "../skillIcons";
 import Badge from '../Badge';
+import ProjectLinks from '../ProjectLinks';
 
 export default function Projects() {
     return (
@@ -60,7 +60,7 @@ export default function Projects() {
                             ))}
                         </div>
 
-                        <div className="mt-8 text-center">
+                        <div className="mt-8 flex flex-wrap justify-center gap-4">
                             {/* Link to the dedicated project page */}
                             <Link
                                 to={`/project/${project.id}`}
@@ -72,17 +72,16 @@ export default function Projects() {
                                 hover:border-green-400
                                 hover:shadow-lg hover:shadow-green-500/25
                                 hover:scale-105 hover:bg-green-800
-                                font-bold tracking-wider mr-4"                            >
+                                font-bold tracking-wider"
+                            >
                                 View Full Details
                                 <FontAwesomeIcon icon={faArrowRight} className="w-4 h-4 ml-2" />
                             </Link>
 
-                            {/* External Link (if present) */}
-                            {project.externalLink && (
-                                <a
-                                    href={project.externalLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
+                            {/* Repositories, live site and docs */}
+                            {project.links && (
+                                <ProjectLinks
+                                    links={project.links}
                                     className="inline-flex items-center
                                     bg-[#161921] border border-gray-700
                                     text-gray-100 px-4 py-2 rounded-md
@@ -90,29 +89,7 @@ export default function Projects() {
                                     ease-in-out hover:border hover:border-green-400
                                     hover:shadow-lg hover:shadow-green-500/25
                                     hover:scale-105 hover:bg-green-900"
-                                >
-                                    View External Link
-                                    <FontAwesomeIcon icon={faExternalLinkAlt} className="w-4 h-4 ml-2" />
-                                </a>
-                            )}
-
-                            {/* 3. GitHub Button (Optional) - NEW ADDITION */}
-                            {project.githubLink && (
-                                <a
-                                    href={project.githubLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center
-                                    bg-[#161921] border border-gray-700
-                                    text-gray-100 px-4 py-2 rounded-md
-                                    text-sm transition-all duration-300
-                                    ease-in-out hover:border hover:border-green-400
-                                    hover:shadow-lg hover:shadow-green-500/25
-                                    hover:scale-105 hover:bg-green-900"
-                                >
-                                    View GitHub Repository
-                                    <FontAwesomeIcon icon={faGithub} className="w-4 h-4 ml-2" />
-                                </a>
+                                />
                             )}
                         </div>
                     </div>
