@@ -196,4 +196,3 @@ I'd love to hear from you!
 
 - **Email:** [amogelangkotu@icloud.com](mailto:amogelangkotu@icloud.com)
 - **LinkedIn:** [in/amogelangkotu](https://www.linkedin.com/in/amogelangkotu/)
-- **Twitter:** [@giftamogelangg](https://twitter.com/giftamogelangg)

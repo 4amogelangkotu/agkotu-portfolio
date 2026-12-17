@@ -3,7 +3,7 @@ import TerminalWindowBar from "../TerminalWindowBar";
 import ContactForm from "../ContactForm";
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLinkedin, faXTwitter, faGithub } from '@fortawesome/free-brands-svg-icons';
+import { faLinkedin, faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faLocationDot, faDownload } from '@fortawesome/free-solid-svg-icons';
 
 interface SocialLinkProps {
@@ -47,14 +47,6 @@ export default function Contacts() {
                 <FontAwesomeIcon icon={faLinkedin} className="w-5 h-5 mr-3 text-green-400" />
             ),
             url: "https://www.linkedin.com/in/amogelangkotu"
-        },
-        {
-            platform: "X",
-            handle: "@giftamogelangg",
-            icon: (
-                <FontAwesomeIcon icon={faXTwitter} className="w-5 h-5 mr-3 text-green-400" />
-            ),
-            url: "https://twitter.com/giftamogelangg"
         }
     ];
 
